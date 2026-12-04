@@ -22,7 +22,7 @@ Each scale degree is measured in semitones above the root. A mode is viable when
 The 1st, 3rd and 5th degrees also may not form a first-inversion major triad
 (pitch set 0,3,8). Such a scale is classed as mis-rooted.
 
-The definition is arbitrary, but it's a useful one.
+The definition is arbitrary, but it seems a useful one.
 
 ## Building and running
 
