@@ -78,54 +78,42 @@ Forte's and Rahn's~\cite{rahn} prime forms differ for 7-Z18
 conventions. All labels in Table~\ref{tab:scales} have been checked against
 the music21 Forte tables~\cite{music21}.
 
-\subsection*{A binary prime number}
-
-A pitch set can also be stored as a 12-bit integer $\sum_{p} 2^{p}$, with pitch
-class~0 as the lowest bit. Taking the smallest value of this integer over all
-12 transpositions and their inversions gives one number for each set class.
-That number is exactly Rahn's prime form read as a binary number. For all
-4{,}095 non-empty sets, it gives the same answer as Rahn's algorithm. The
-column $N$ in Table~\ref{tab:scales} gives this number. A set and its
-inversion share it, as with 7-32 and 7-32B (859). Ian Ring's catalogue of
-scales~\cite{ring} uses the same numbers.
-
 \begin{table}[p]
 \centering
 \caption{Pitch sets with at least one viable mode. \emph{Mode~1} is the first
-viable rotation; $V$ is the number of viable modes; $N$ is the binary prime
-number.}
-\label{tab:scales}
+viable rotation; $V$ is the number of viable modes.}
+\label{tab:scales}\vspace{0.5em}
 \small
-\begin{tabular}{rllrrl}
+\begin{tabular}{rllrl}
 \toprule
-\# & Forte & Mode 1 & $N$ & $V$ & Name \\
+\# & Forte & Mode 1 & $V$ & Name \\
 \midrule
- 1 & 7-35   & \pcs{024579E} & 1387 & 7 & major \\
- 2 & 7-34   & \pcs{023579E} & 1371 & 6 & melodic minor \\
- 3 & 7-32   & \pcs{023578E} &  859 & 6 & harmonic minor \\
- 4 & 7-32B  & \pcs{024578E} &  859 & 5 & harmonic major \\
- 5 & 7-30   & \pcs{013578E} &  855 & 5 & harmonic phrygian \\
- 6 & 7-33   & \pcs{024678T} & 1367 & 4 & whole tone + 1 \\
- 7 & 7-22   & \pcs{014578E} &  871 & 4 & double harmonic \\
- 8 & 7-30B  & \pcs{024678E} &  855 & 3 & harmonic lydian \\
- 9 & 7-28   & \pcs{034689T} &  747 & 3 & augmented dominant \sh9 \\
-10 & 7-20   & \pcs{034589T} &  743 & 3 & dominant \sh9 \sh5 \\
-11 & 7-31   & \pcs{013679T} &  731 & 3 & phrygian \sh11 M6 \\
-12 & 7-29   & \pcs{013678T} &  727 & 3 & todi \\
-13 & 7-29B  & \pcs{024569E} &  727 & 2 & major \fl5 \\
-14 & 7-20B  & \pcs{014678E} &  743 & 2 & purvi \\
-15 & 7-31B  & \pcs{014679T} &  731 & 2 & lydian dominant \fl9 \\
-16 & 7-28B  & \pcs{014678T} &  747 & 2 & lydian dominant \fl9 \fl13 \\
-17 & 7-21B  & \pcs{034678E} &  823 & 2 & harmonic lydian \sh9 \\
-18 & 7-21   & \pcs{014589T} &  823 & 2 & dominant \fl9 \sh5 \\
-19 & 7-27B  & \pcs{014689E} &  695 & 1 & augmented M7 \fl9 \\
-20 & 7-26B  & \pcs{014689T} &  699 & 1 & augmented dominant \fl9 \\
-21 & 7-19B  & \pcs{034569E} &  719 & 1 & major \sh9 \fl5 \\
-22 & 7-Z18  & \pcs{034568E} &  755 & 1 & harmonic major \sh9 \fl5 \\
-23 & 7-19   & \pcs{034569T} &  719 & 1 & dominant \sh9 \fl5 \\
-24 & 7-26   & \pcs{034678T} &  699 & 1 & lydian dominant \sh9 \fl13 \\
-25 & 7-27   & \pcs{034578T} &  695 & 1 & mixolydian \sh9 \fl13 \\
-26 & 7-24   & \pcs{034568T} &  687 & 1 & dominant \sh9 \fl5 \fl13 \\
+ 1 & 7-35   & \pcs{024579E} & 7 & major \\
+ 2 & 7-34   & \pcs{023579E} & 6 & melodic minor \\
+ 3 & 7-32   & \pcs{023578E} & 6 & harmonic minor \\
+ 4 & 7-32B  & \pcs{024578E} & 5 & harmonic major \\
+ 5 & 7-30   & \pcs{013578E} & 5 & harmonic phrygian \\
+ 6 & 7-33   & \pcs{024678T} & 4 & whole tone + 1 \\
+ 7 & 7-22   & \pcs{014578E} & 4 & double harmonic \\
+ 8 & 7-30B  & \pcs{024678E} & 3 & harmonic lydian \\
+ 9 & 7-28   & \pcs{034689T} & 3 & augmented dominant \sh9 \\
+10 & 7-20   & \pcs{034589T} & 3 & dominant \sh9 \sh5 \\
+11 & 7-31   & \pcs{013679T} & 3 & phrygian \sh11 M6 \\
+12 & 7-29   & \pcs{013678T} & 3 & todi \\
+13 & 7-29B  & \pcs{024569E} & 2 & major \fl5 \\
+14 & 7-20B  & \pcs{014678E} & 2 & purvi \\
+15 & 7-31B  & \pcs{014679T} & 2 & lydian dominant \fl9 \\
+16 & 7-28B  & \pcs{014678T} & 2 & lydian dominant \fl9 \fl13 \\
+17 & 7-21B  & \pcs{034678E} & 2 & harmonic lydian \sh9 \\
+18 & 7-21   & \pcs{014589T} & 2 & dominant \fl9 \sh5 \\
+19 & 7-27B  & \pcs{014689E} & 1 & augmented M7 \fl9 \\
+20 & 7-26B  & \pcs{014689T} & 1 & augmented dominant \fl9 \\
+21 & 7-19B  & \pcs{034569E} & 1 & major \sh9 \fl5 \\
+22 & 7-Z18  & \pcs{034568E} & 1 & harmonic major \sh9 \fl5 \\
+23 & 7-19   & \pcs{034569T} & 1 & dominant \sh9 \fl5 \\
+24 & 7-26   & \pcs{034678T} & 1 & lydian dominant \sh9 \fl13 \\
+25 & 7-27   & \pcs{034578T} & 1 & mixolydian \sh9 \fl13 \\
+26 & 7-24   & \pcs{034568T} & 1 & dominant \sh9 \fl5 \fl13 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -148,8 +136,6 @@ number.}
 \bibitem{rahn} John Rahn, \emph{Basic Atonal Theory}. Longman, 1980.
 \bibitem{music21} Michael Scott Cuthbert et al., \emph{music21: a toolkit for
   computer-aided musicology}. \url{https://web.mit.edu/music21/}
-\bibitem{ring} Ian Ring, \emph{A Study of Scales}.
-  \url{https://ianring.com/musictheory/scales/}
 \end{thebibliography}
 
 \end{document}
