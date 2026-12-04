@@ -4,6 +4,7 @@
 \usepackage{amsmath}
 \usepackage{microtype}
 \usepackage{fvextra}
+\usepackage{placeins}
 \usepackage[hidelinks]{hyperref}
 
 \newcommand{\pcs}[1]{\texttt{#1}}
@@ -64,22 +65,7 @@ Pitch classes are written one character each, with \pcs{T} and \pcs{E} for 10 an
 An \pcs{X} after a mode marks it as not viable. The complete output is
 reproduced in Appendix~\ref{app:output}.
 
-\section{Forte set numbers}
-
-Set numbers follow Forte~\cite{forte}. A \emph{B} suffix marks the inverted
-form of a set class. Forms in the prime-form orientation (A), and sets that
-are the same when inverted, have no suffix. A \emph{Z} marks a set class that
-shares its interval vector with another set class that is not related to it by
-transposition or inversion. For heptachords the Z-pairs are 7-Z12/7-Z36,
-7-Z17/7-Z37 and 7-Z18/7-Z38.
-
-Forte's and Rahn's~\cite{rahn} prime forms differ for 7-Z18
-(\pcs{0123589} vs.\ \pcs{0145679}) and 7-20 (\pcs{0124789} vs.\
-\pcs{0125679}). The set numbers and A/B labels are the same under both
-conventions. All labels in Table~\ref{tab:scales} have been checked against
-the music21 Forte tables~\cite{music21}.
-
-\begin{table}[p]
+\begin{table}[!htb]
 \centering
 \caption{Pitch sets with at least one viable mode. \emph{Mode~1} is the root
 mode; $V$ is the number of viable modes.}
@@ -118,6 +104,22 @@ mode; $V$ is the number of viable modes.}
 \bottomrule
 \end{tabular}
 \end{table}
+\FloatBarrier
+
+\section{Forte set numbers}
+
+Set numbers follow Forte~\cite{forte}. A \emph{B} suffix marks the inverted
+form of a set class. Forms in the prime-form orientation (A), and sets that
+are the same when inverted, have no suffix. A \emph{Z} marks a set class that
+shares its interval vector with another set class that is not related to it by
+transposition or inversion. For heptachords the Z-pairs are 7-Z12/7-Z36,
+7-Z17/7-Z37 and 7-Z18/7-Z38.
+
+Forte's and Rahn's~\cite{rahn} prime forms differ for 7-Z18
+(\pcs{0123589} vs.\ \pcs{0145679}) and 7-20 (\pcs{0124789} vs.\
+\pcs{0125679}). The set numbers and A/B labels are the same under both
+conventions. All labels in Table~\ref{tab:scales} have been checked against
+the music21 Forte tables~\cite{music21}.
 
 \section{Observations}
 
