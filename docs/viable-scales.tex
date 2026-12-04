@@ -1,0 +1,155 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\pcs}[1]{\texttt{#1}}
+\newcommand{\sh}{$\sharp$}
+\newcommand{\fl}{$\flat$}
+
+\title{Viable Heptatonic Scales}
+\author{James McCartney}
+\date{2014, revised 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Some seven-note pitch sets work as practical scales: in at least one of their
+rotations, each degree falls within a semitone or so of where a common scale puts it.
+This note gives a simple definition of such a \emph{viable} heptatonic scale,
+lists every pitch set that has a viable mode, and labels each with its Forte set
+number. There are 72 viable modes. They come from 26 pitch sets, up to
+transposition, which fall into 16 of the 38 heptachord set classes.
+\end{abstract}
+
+\section{Definition}
+
+Write a seven-note scale as its degrees in semitones above the root,
+$(d_1, \dots, d_7)$, with $d_1 = 0$. The scale is \emph{viable} when
+\[
+\begin{aligned}
+d_2 &\in \{1,2,3\}, & d_3 &\in \{3,4\}, & d_4 &\in \{5,6\},\\
+d_5 &\in \{6,7,8\}, & d_6 &\in \{8,9\}, & d_7 &\in \{10,11\},
+\end{aligned}
+\]
+the degrees strictly increase, and $(d_1,d_3,d_5) \ne (0,3,8)$.
+The last condition rules out scales whose root, third and fifth form a
+first-inversion major triad. Such a scale sounds like it is built on the
+wrong root.
+
+So each degree is a second, third, fourth and so on in the usual sense,
+with some room for altered degrees. The definition is arbitrary, but it is a
+useful one: it allows the major, melodic minor, harmonic minor and harmonic
+major scales and their usual modes, along with many less common scales.
+
+\section{Method}
+
+The program lists every degree vector that meets the definition, which gives
+72 modes. It groups modes that are rotations of one another into a single pitch
+set, which gives 26 sets. These are counted up to transposition only, so a set
+and its inversion are listed separately. The sets are sorted by number of viable
+modes, most first. For each set, the program prints:
+\begin{itemize}
+  \item its Forte set number;
+  \item a name: a traditional name where one exists, and otherwise a name
+        generated from how the first viable mode differs from major or
+        minor (for example \emph{dominant \sh9 \fl5});
+  \item all seven modes, each with its root seventh chord and, if the mode
+        is viable, a generated mode name.
+\end{itemize}
+
+Pitch classes are written one character each, with \pcs{T} and \pcs{E} for 10 and 11.
+
+\section{Forte set numbers}
+
+Set numbers follow Forte~\cite{forte}. A \emph{B} suffix marks the inverted
+form of a set class. Forms in the prime-form orientation (A), and sets that
+are the same when inverted, have no suffix. A \emph{Z} marks a set class that
+shares its interval vector with another set class that is not related to it by
+transposition or inversion. For heptachords the Z-pairs are 7-Z12/7-Z36,
+7-Z17/7-Z37 and 7-Z18/7-Z38.
+
+Forte's and Rahn's~\cite{rahn} prime forms differ for 7-Z18
+(\pcs{0123589} vs.\ \pcs{0145679}) and 7-20 (\pcs{0124789} vs.\
+\pcs{0125679}). The set numbers and A/B labels are the same under both
+conventions. All labels in Table~\ref{tab:scales} have been checked against
+the music21 Forte tables~\cite{music21}.
+
+\subsection*{A binary prime number}
+
+A pitch set can also be stored as a 12-bit integer $\sum_{p} 2^{p}$, with pitch
+class~0 as the lowest bit. Taking the smallest value of this integer over all
+12 transpositions and their inversions gives one number for each set class.
+That number is exactly Rahn's prime form read as a binary number. For all
+4{,}095 non-empty sets, it gives the same answer as Rahn's algorithm. The
+column $N$ in Table~\ref{tab:scales} gives this number. A set and its
+inversion share it, as with 7-32 and 7-32B (859). Ian Ring's catalogue of
+scales~\cite{ring} uses the same numbers.
+
+\begin{table}[p]
+\centering
+\caption{Pitch sets with at least one viable mode. \emph{Mode~1} is the first
+viable rotation; $V$ is the number of viable modes; $N$ is the binary prime
+number.}
+\label{tab:scales}
+\small
+\begin{tabular}{rllrrl}
+\toprule
+\# & Forte & Mode 1 & $N$ & $V$ & Name \\
+\midrule
+ 1 & 7-35   & \pcs{024579E} & 1387 & 7 & major \\
+ 2 & 7-34   & \pcs{023579E} & 1371 & 6 & melodic minor \\
+ 3 & 7-32   & \pcs{023578E} &  859 & 6 & harmonic minor \\
+ 4 & 7-32B  & \pcs{024578E} &  859 & 5 & harmonic major \\
+ 5 & 7-30   & \pcs{013578E} &  855 & 5 & harmonic phrygian \\
+ 6 & 7-33   & \pcs{024678T} & 1367 & 4 & whole tone + 1 \\
+ 7 & 7-22   & \pcs{014578E} &  871 & 4 & double harmonic \\
+ 8 & 7-30B  & \pcs{024678E} &  855 & 3 & harmonic lydian \\
+ 9 & 7-28   & \pcs{034689T} &  747 & 3 & augmented dominant \sh9 \\
+10 & 7-20   & \pcs{034589T} &  743 & 3 & dominant \sh9 \sh5 \\
+11 & 7-31   & \pcs{013679T} &  731 & 3 & phrygian \sh11 M6 \\
+12 & 7-29   & \pcs{013678T} &  727 & 3 & todi \\
+13 & 7-29B  & \pcs{024569E} &  727 & 2 & major \fl5 \\
+14 & 7-20B  & \pcs{014678E} &  743 & 2 & purvi \\
+15 & 7-31B  & \pcs{014679T} &  731 & 2 & lydian dominant \fl9 \\
+16 & 7-28B  & \pcs{014678T} &  747 & 2 & lydian dominant \fl9 \fl13 \\
+17 & 7-21B  & \pcs{034678E} &  823 & 2 & harmonic lydian \sh9 \\
+18 & 7-21   & \pcs{014589T} &  823 & 2 & dominant \fl9 \sh5 \\
+19 & 7-27B  & \pcs{014689E} &  695 & 1 & augmented M7 \fl9 \\
+20 & 7-26B  & \pcs{014689T} &  699 & 1 & augmented dominant \fl9 \\
+21 & 7-19B  & \pcs{034569E} &  719 & 1 & major \sh9 \fl5 \\
+22 & 7-Z18  & \pcs{034568E} &  755 & 1 & harmonic major \sh9 \fl5 \\
+23 & 7-19   & \pcs{034569T} &  719 & 1 & dominant \sh9 \fl5 \\
+24 & 7-26   & \pcs{034678T} &  699 & 1 & lydian dominant \sh9 \fl13 \\
+25 & 7-27   & \pcs{034578T} &  695 & 1 & mixolydian \sh9 \fl13 \\
+26 & 7-24   & \pcs{034568T} &  687 & 1 & dominant \sh9 \fl5 \fl13 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Observations}
+
+\begin{itemize}
+  \item Only the major scale (7-35) has all seven modes viable. Melodic minor
+        and harmonic minor have six each.
+  \item Eight pitch sets have just one viable mode. They are scales that can be
+        used, but only from one root.
+  \item Several of the generated scales are subsets of Messiaen's modes of
+        limited transposition, or of the octatonic (diminished) scale.
+        The program notes which.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{forte} Allen Forte, \emph{The Structure of Atonal Music}.
+  Yale University Press, 1973.
+\bibitem{rahn} John Rahn, \emph{Basic Atonal Theory}. Longman, 1980.
+\bibitem{music21} Michael Scott Cuthbert et al., \emph{music21: a toolkit for
+  computer-aided musicology}. \url{https://web.mit.edu/music21/}
+\bibitem{ring} Ian Ring, \emph{A Study of Scales}.
+  \url{https://ianring.com/musictheory/scales/}
+\end{thebibliography}
+
+\end{document}
