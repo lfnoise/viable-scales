@@ -3,6 +3,7 @@
 \usepackage{booktabs}
 \usepackage{amsmath}
 \usepackage{microtype}
+\usepackage{fvextra}
 \usepackage[hidelinks]{hyperref}
 
 \newcommand{\pcs}[1]{\texttt{#1}}
@@ -62,6 +63,8 @@ modes, most first. For each set, the program prints:
 \end{itemize}
 
 Pitch classes are written one character each, with \pcs{T} and \pcs{E} for 10 and 11.
+An \pcs{X} after a mode marks it as not viable. The complete output is
+reproduced in Appendix~\ref{app:output}.
 
 \section{Forte set numbers}
 
@@ -137,5 +140,14 @@ viable rotation; $V$ is the number of viable modes.}
 \bibitem{music21} Michael Scott Cuthbert et al., \emph{music21: a toolkit for
   computer-aided musicology}. \url{https://web.mit.edu/music21/}
 \end{thebibliography}
+
+\clearpage
+\appendix
+\section{Program output}\label{app:output}
+
+This is the complete, unedited output of the program
+(\texttt{viable-scales/main.cpp}). It is also in \texttt{docs/output.txt}.
+
+\VerbatimInput[fontsize=\small,breaklines,breakanywhere=false,obeytabs,tabsize=4]{output.txt}
 
 \end{document}

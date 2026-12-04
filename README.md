@@ -73,7 +73,7 @@ The printed labels have been checked against the music21 Forte tables.
 
 ## Write-up
 
-A short paper describing the definition, the method and the full results table is in
+A short paper describing the definition, the method, a results table and the complete program output is in
 [docs/viable-scales.pdf](docs/viable-scales.pdf). The LaTeX source is
 [docs/viable-scales.tex](docs/viable-scales.tex) (build with `tectonic docs/viable-scales.tex`).
 
