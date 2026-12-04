@@ -1,7 +1,7 @@
 # viable-scales
 
 A small C++ program that prints a chart of every 7-note pitch set that has at
-least one mode that works as a usable ("viable") heptatonic scale. For each
+least one mode meeting a simple definition of a "viable" heptatonic scale. For each
 set it gives the Forte set number, a scale name, and all seven modes with
 their root seventh chords and generated mode names.
 
@@ -20,7 +20,7 @@ Each scale degree is measured in semitones above the root. A mode is viable when
 | 7 | 10 or 11 |
 
 The 1st, 3rd and 5th degrees also may not form a first-inversion major triad
-(pitch set 0,3,8). Such a scale is treated as having the wrong root.
+(pitch set 0,3,8). Such a scale is classed as mis-rooted.
 
 The definition is arbitrary, but it's a useful one.
 
